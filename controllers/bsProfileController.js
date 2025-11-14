@@ -1,4 +1,4 @@
-import db from '../configs/db.js'
+
 import { createClient } from '@supabase/supabase-js';
 
 

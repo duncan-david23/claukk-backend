@@ -1,8 +1,6 @@
 import express from 'express';
 import cors from 'cors';
 import bodyParser from 'body-parser'
-import db from './configs/db.js'
-import userAuthRoute from './routes/userAuthRoute.js'
 import bsProfileRoute from './routes/bsProfileRoute.js'
 import invoiceDetailsRoute from './routes/invoiceDetailsRoute.js'
 import clientsRoute from './routes/clientsRoute.js'
@@ -29,7 +27,6 @@ import subscriptionRoute from './routes/subscriptionRoute.js'
 
 
     // middlewares to access routes
-    app.use('/api/users', userAuthRoute)
     app.use('/api/users', bsProfileRoute)
     app.use('/api/users', invoiceDetailsRoute)
     app.use('/api/users', clientsRoute)
@@ -41,13 +38,6 @@ import subscriptionRoute from './routes/subscriptionRoute.js'
     
 
 
-    db.connect((err)=> {
-        if(err){
-            console.error('error connecting to the database', err.stack);
-        } else{
-            console.log('database connected successfully');
-        }
-      })
 
 
 
